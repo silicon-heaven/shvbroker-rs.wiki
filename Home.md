@@ -8,11 +8,11 @@
 2. The response includes a `tunid` (string).
 3. After creation, the node `**/tunnel/{tunid}` is available.
 4. The client sends data using `**/tunnel/{tunid}:write`.
-5. Tunnel communication **starts with the first `write` call** with `RQ_ID_1`.
+5. Tunnel communication **starts with the first `write` call** with `RQ_ID_WR1`.
 6. Data is sent to tunnel by calling `**/tunnel/{tunid}:write`.
-6. Data is received from tunnel as endless stream of RPC responses with request_id == `RQ_ID_1`.
+6. Data is received from tunnel as endless stream of RPC responses with request_id == `RQ_ID_WR1`.
 6. All responses to `**/tunnel/{tunid}:write`:
-   - Use the **original request ID** from the first `write` call
+   - Use the `RQ_ID_WR1` from the first `write` call
    - Include an incrementing `SeqNo`
 
 ### Request ID Handling
